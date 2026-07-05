@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 600px;
+            background: white;
+            padding: 25px;
+            border: 2px solid black;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        h3 {
+            margin-top: 20px;
+            color: #444;
+        }
+        ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        li {
+            background: #f3f3f3;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 5px solid green;
+            border-radius: 5px;
+        }
+        #total {
+            margin-top: 20px;
+            padding: 10px;
+            background: #dff0d8;
+            border-radius: 5px;
+            font-weight: bold;
+            color: green;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body bgcolor="gray">
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        <label>Expense Name</label>
+        <input type="text" id="expenseName" placeholder="Enter expense "> 
+        <label>Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Enter amount">  
+        <button onclick="addExpense()">Add Expense</button>
+        <h3>Expense List</h3>
+        <ul id="expenseList"></ul>
+        <div id="total">
+            Total Expense: ₹0
+        </div>
+    </div>
+
+    <script>
+        let totalExpense = 0;
+        function addExpense() {
+            let name= document.getElementById("expenseName").value.trim();
+            let amount= Number(document.getElementById("amount").value);
+            if (name == "" || amount<=0) {
+                alert("Please enter valid expense details.");
+                return;
+            }
+            let li = document.createElement("li");
+            li.innerHTML= `${name} - ₹${amount}`;
+
+            document.getElementById("expenseList").appendChild(li);
+
+            totalExpense += amount;
+
+            document.getElementById("total").innerHTML =
+            "Total Expense : ₹" + totalExpense;
+
+            document.getElementById("expenseName").value="";
+            document.getElementById("amount").value="";
+        }
+    </script>
+</body>
+</html>
